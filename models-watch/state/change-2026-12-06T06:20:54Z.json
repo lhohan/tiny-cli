@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-06T06:20:54Z",
+  "added": [
+    "opencode-go/subq-savant-1.4-free"
+  ],
+  "removed": [],
+  "changed": [],
+  "models": {
+    "opencode-go/subq-savant-1.4-free": {
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+      "family": "subq-savant",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-12-06",
+      "last_updated": "2026-12-06",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 4194304,
+        "output": 4194304
+      },
+      "status": "beta",
+      "provider": {
+        "npm": "@ai-sdk/openai",
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "canonical_model_id": "subquadratic/subq-savant-1.4"
+    }
+  }
+}
