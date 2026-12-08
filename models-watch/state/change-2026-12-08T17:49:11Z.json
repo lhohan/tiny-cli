@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-08T17:49:11Z",
+  "added": [
+    "opencode/muse-ember-1.1-free"
+  ],
+  "removed": [],
+  "changed": [],
+  "models": {
+    "opencode/muse-ember-1.1-free": {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+      "family": "muse-ember-free",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-12-08",
+      "last_updated": "2026-12-08",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1048576,
+        "output": 270000
+      },
+      "provider": {
+        "npm": "@ai-sdk/openai",
+        "api": "https://opencode.ai/inference/openai/v1"
+      },
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "canonical_model_id": "meta/muse-ember-1.1"
+    }
+  }
+}
