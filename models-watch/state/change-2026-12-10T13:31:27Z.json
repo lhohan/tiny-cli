@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-10T13:31:27Z",
+  "added": [
+    "opencode/flint-v1.1-free"
+  ],
+  "removed": [],
+  "changed": [],
+  "models": {
+    "opencode/flint-v1.1-free": {
+      "id": "flint-v1.1-free",
+      "name": "Flint 1.1 Free",
+      "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
+      "family": "flint-free",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "temperature": true,
+      "release_date": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "provider": {
+        "api": "https://opencode.ai/inference/openai/v1"
+      },
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    }
+  }
+}
