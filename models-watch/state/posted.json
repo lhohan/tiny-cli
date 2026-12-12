@@ -94,7 +94,8 @@
     "change-2026-12-06T06:20:54Z.json": "40a083ed719819eaba5457354dc1c624ffe22a54b2eeea1a5f0f11537ee59ae8",
     "change-2026-12-08T17:49:11Z.json": "fc7389d3a91b220d038b6c35d30b5df3600fbc90f903983fbcad7aeaf1a39437",
     "change-2026-12-09T20:08:50Z.json": "71f2380c173fd2ad1fa98c7e4f829ba6e69299b8dee48853f4ce2ad264805211",
-    "change-2026-12-10T13:31:27Z.json": "6527caaab2b7a73a250770587c4eaff2b4aad8d16540654c71b1c438ad37d6f9"
+    "change-2026-12-10T13:31:27Z.json": "6527caaab2b7a73a250770587c4eaff2b4aad8d16540654c71b1c438ad37d6f9",
+    "change-2026-12-12T05:21:54Z.json": "f66fcabbbf9a184ef10ff393996ad33c0dee3c0a6a4bbedd07fc1eccd53eea3a"
   },
   "skipped": {
     "change-2026-04-29T12:16:38Z.json": "pre-provider-prefix history",
