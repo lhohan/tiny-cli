@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-15T07:16:06Z",
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "id": "opencode-go/deepseek-v4.1-flash",
+      "old_name": "DeepSeek V4.1 Flash 1017",
+      "new_name": "DeepSeek V4.1 Flash 1214"
+    }
+  ],
+  "models": {}
+}
