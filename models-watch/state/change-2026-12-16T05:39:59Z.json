@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-16T05:39:59Z",
+  "added": [
+    "opencode-go/deepseek-v4.1-flash-fast"
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "id": "opencode/deepseek-v4.1-flash-free",
+      "old_name": "DeepSeek V4.1 Flash Free",
+      "new_name": "DeepSeek V4.1 Flash 1214 Free"
+    }
+  ],
+  "models": {
+    "opencode-go/deepseek-v4.1-flash-fast": {
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "family": "deepseek-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-05",
+      "release_date": "2026-12-15",
+      "last_updated": "2026-12-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "provider": {
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006
+      },
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
+    }
+  }
+}
