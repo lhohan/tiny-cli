@@ -1,0 +1,273 @@
+{
+  "timestamp": "2026-12-26T21:37:58Z",
+  "added": [
+    "opencode-go/glm-5.3-fast",
+    "opencode-go/kimi-k3.1-pro-fast",
+    "opencode-go/kimi-k3.2-flash",
+    "opencode-go/subq-savant-1.4",
+    "opencode-go/subq-savant-1.5"
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "id": "opencode-go/hy4-flash",
+      "old_name": "Hy4 flash",
+      "new_name": "Hy4.1 flash"
+    },
+    {
+      "id": "opencode/hy4-flash-free",
+      "old_name": "Hy4 flash Free",
+      "new_name": "Hy4.1 flash Free"
+    }
+  ],
+  "models": {
+    "opencode-go/glm-5.3-fast": {
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-12-20",
+      "last_updated": "2026-12-20",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "provider": {
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 2.8,
+        "output": 8.8,
+        "cache_read": 0.52
+      },
+      "canonical_model_id": "zhipuai/glm-5.3"
+    },
+    "opencode-go/kimi-k3.1-pro-fast": {
+      "id": "kimi-k3.1-pro-fast",
+      "name": "Kimi K3.1 Pro Fast",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-12-20",
+      "last_updated": "2026-12-20",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "provider": {
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.4,
+        "cache_write": 4
+      },
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro"
+    },
+    "opencode-go/kimi-k3.2-flash": {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "description": "Smaller, faster multimodal Kimi model with a 1M-token context window and always-on reasoning for everyday coding, research, and agentic tasks",
+      "family": "kimi-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "provider": {
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_write": 0.3
+      },
+      "canonical_model_id": "moonshotai/kimi-k3.2-flash"
+    },
+    "opencode-go/subq-savant-1.4": {
+      "id": "subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+      "family": "subq-savant",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 4194304,
+        "output": 4194304
+      },
+      "status": "beta",
+      "provider": {
+        "npm": "@ai-sdk/openai",
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01
+      },
+      "canonical_model_id": "subquadratic/subq-savant-1.4"
+    },
+    "opencode-go/subq-savant-1.5": {
+      "id": "subq-savant-1.5",
+      "name": "SubQ Savant 1.5",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+      "family": "subq-savant",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 4194304,
+        "output": 4194304
+      },
+      "status": "beta",
+      "provider": {
+        "npm": "@ai-sdk/openai",
+        "api": "https://opencode.ai/inference/go/openai/v1"
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01
+      },
+      "canonical_model_id": "subquadratic/subq-savant-1.5"
+    }
+  }
+}
