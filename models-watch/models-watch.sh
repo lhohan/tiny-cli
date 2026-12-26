@@ -205,16 +205,14 @@ if [[ -f "$LATEST" ]]; then
     removed="$(comm -23 <(echo "$prev_ids") <(echo "$curr_ids"))"
 
     # Detect name changes for models present in both snapshots
-    changed_json="$(jq -n \
-        --argjson prev "$(cat "$LATEST")" \
-        --argjson curr "$current" \
-        '($prev.models // {}) as $pm |
-         ($curr.models // {}) as $cm |
-         [($cm | keys[]) as $id |
-          select($pm[$id] != null and $pm[$id].name != $cm[$id].name) |
-          {id: $id, old_name: $pm[$id].name, new_name: $cm[$id].name}
-         ]
-        ')"
+    changed_json="$(jq --slurpfile prev "$LATEST" '
+        ($prev[0].models // {}) as $pm |
+        (.models // {}) as $cm |
+        [($cm | keys[]) as $id |
+         select($pm[$id] != null and $pm[$id].name != $cm[$id].name) |
+         {id: $id, old_name: $pm[$id].name, new_name: $cm[$id].name}
+        ]
+    ' <<< "$current")"
 
     changed_count="$(jq 'length' <<< "$changed_json")"
 
@@ -248,16 +246,18 @@ if [[ "$change_detected" == "true" ]]; then
     # Embed the full model object for each added ID so the broadcaster can
     # render rich announcements without re-fetching or name-based joins.
     # Additive key: existing consumers (feed, --report) ignore it.
-    models_json="$(jq -c --argjson added "$added_json" '
+    models_json="$(jq -c --slurpfile added <(printf '%s' "$added_json") '
         .models as $m |
-        [$added[] as $id | {($id): $m[$id]}] | add // {}
+        [$added[0][] as $id | {($id): $m[$id]}] | add // {}
     ' <<< "$current")"
 
-    jq -n --argjson added "$added_json" --argjson removed "$removed_json" \
-        --argjson changed "$changed_json" \
-        --argjson models "$models_json" \
+    jq -n \
+        --slurpfile added <(printf '%s' "$added_json") \
+        --slurpfile removed <(printf '%s' "$removed_json") \
+        --slurpfile changed <(printf '%s' "$changed_json") \
+        --slurpfile models <(printf '%s' "$models_json") \
         --arg ts "$TIMESTAMP" \
-        '{timestamp: $ts, added: $added, removed: $removed, changed: $changed, models: $models}' \
+        '{timestamp: $ts, added: $added[0], removed: $removed[0], changed: $changed[0], models: $models[0]}' \
         > "$CHANGE_FILE"
 
     # Build human-readable message

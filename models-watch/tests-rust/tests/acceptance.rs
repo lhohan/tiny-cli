@@ -279,6 +279,47 @@ fn models_watch_should_write_delta_when_model_name_changes() {
 }
 
 #[test]
+fn models_watch_should_handle_large_snapshots() {
+    let long_name = "N".repeat(1024);
+    let build_fixture = |renamed: bool, extra: usize| -> String {
+        let mut models = Map::new();
+        for i in 0..160 {
+            let name = if renamed && i == 0 {
+                format!("{long_name} Renamed")
+            } else {
+                format!("{long_name} {i:03}")
+            };
+            let id = format!("model-{i:03}");
+            models.insert(id.clone(), json!({"id": id, "name": name}));
+        }
+        for i in 160..160 + extra {
+            let id = format!("model-{i:03}");
+            let name = format!("{long_name} {i:03}");
+            models.insert(id.clone(), json!({"id": id, "name": name}));
+        }
+        json!({
+            "opencode-go": {"id": "opencode-go", "name": "OpenCode Go", "models": models},
+            "opencode": {"id": "opencode", "name": "OpenCode Zen", "models": {}}
+        })
+        .to_string()
+    };
+
+    let prior = build_fixture(false, 0);
+    let current = build_fixture(true, 160);
+    let old_name = format!("{long_name} 000");
+    let new_name = format!("{long_name} Renamed");
+
+    given()
+        .with_api_fixture(&current)
+        .with_prior_snapshot(snapshot_from_fixture(&prior))
+        .when_run()
+        .then_result()
+        .should_succeed()
+        .expect_delta_changed(&[("opencode-go/model-000", &old_name, &new_name)])
+        .expect_snapshot_exists();
+}
+
+#[test]
 fn models_watch_should_report_added_and_changed_together() {
     let prior = api_fixture(&[("model-a", "Model A")]);
     let current = api_fixture(&[("model-a", "Model A Renamed"), ("model-b", "Model B")]);
